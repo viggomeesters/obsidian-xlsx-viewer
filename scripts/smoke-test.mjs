@@ -19,6 +19,7 @@ const assertions = [
   [main.includes("registerExtensions(ODS_EXTENSIONS"), "ods extension is registered"],
   [parser.includes("readOdsContent") && parser.includes("parseOds"), "ods parser is wired into parseWorkbook"],
   [/ods/i.test(manifest.description), "manifest description mentions ods"],
+  [/addEventListener\("input", \(\) => \{\s*this\.filterValue = searchInput\.value;\s*this\.renderBody\(\);/.test(main), "typing in the filter redraws only the body so the input keeps focus (#13)"],
   [main.includes("extends FileView"), "binary FileView is used"],
   [main.includes("this.app.vault.readBinary(file)"), "vault binary reader is used"],
   [main.includes("renderTable(container, sheet, this.filterValue)"), "table view code path exists"],

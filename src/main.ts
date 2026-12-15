@@ -62,6 +62,7 @@ class XlsxViewerView extends FileView {
   private activeSheet = "";
   private filterValue = "";
   private errorMessage = "";
+  private bodyEl: HTMLElement | null = null;
 
   constructor(leaf: WorkspaceLeaf) {
     super(leaf);
@@ -87,6 +88,7 @@ class XlsxViewerView extends FileView {
     this.workbook = null;
     this.activeSheet = "";
     this.errorMessage = "";
+    this.bodyEl = null;
     this.contentEl.empty();
   }
 
@@ -112,6 +114,17 @@ class XlsxViewerView extends FileView {
     const header = container.createDiv({ cls: "xlsx-viewer__header" });
     this.renderTitle(header);
     this.renderToolbar(header);
+
+    this.bodyEl = container.createDiv({ cls: "xlsx-viewer__body" });
+    this.renderBody();
+  }
+
+  // Redraws everything below the header. The filter input lives in the header,
+  // so typing in it keeps focus and caret position (issue #13).
+  private renderBody(): void {
+    const container = this.bodyEl;
+    if (!container) return;
+    container.empty();
 
     if (!this.file) {
       renderMessage(container, "No spreadsheet file is attached to this viewer.");
@@ -175,7 +188,7 @@ class XlsxViewerView extends FileView {
     });
     searchInput.addEventListener("input", () => {
       this.filterValue = searchInput.value;
-      this.render();
+      this.renderBody();
     });
 
     const refreshButton = createIconButton(toolbar, "refresh-cw", "Refresh workbook");
