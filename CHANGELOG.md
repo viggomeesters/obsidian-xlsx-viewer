@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.2] - 2026-12-15
 
 - Fix: the filter field no longer loses focus after each keystroke; typing now redraws only the table below the header (#13, reported by @tranpbui).
 
