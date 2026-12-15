@@ -88,12 +88,10 @@ For local development, copy or symlink this repository into `.obsidian/plugins/x
 
 Obsidian installs community plugin files from GitHub releases. For each release:
 
-1. Update `manifest.json`, `package.json`, and `versions.json`.
-2. Run `npm install`, `npm run build`, `npx tsc --noEmit`, and `npm test`.
-3. Create a GitHub release whose tag exactly matches `manifest.json.version`.
-4. Attach `main.js`, `manifest.json`, and `styles.css` as release assets.
+1. Update `manifest.json`, `package.json`, `package-lock.json`, `versions.json` and `CHANGELOG.md`, and merge that to `main`.
+2. Run `./scripts/release-local.sh <version>` (see [CONTRIBUTING.md](CONTRIBUTING.md#releasing)). It checks and builds a clean clone, creates a tag that exactly matches `manifest.json.version`, and attaches `main.js`, `manifest.json`, `styles.css` and `SHA256SUMS.txt` as release assets.
 
-The repository includes a GitHub Actions release workflow with artifact attestation support. If GitHub Actions is disabled for the owner account, manual releases are still usable for Obsidian, but the Community automated review may show a recommendation about missing artifact attestations.
+Releases are built locally while GitHub Actions is unavailable, so they carry no artifact attestation; the Community automated review shows that as a recommendation.
 
 ## Community directory
 
