@@ -10,6 +10,13 @@
   padding: 16px 18px 18px;
 }
 
+.xlsx-viewer__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .xlsx-viewer__header {
   align-items: flex-start;
   border-bottom: 1px solid var(--xlsx-viewer-border);

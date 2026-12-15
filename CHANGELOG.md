@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the filter field no longer loses focus after each keystroke; typing now redraws only the table below the header (#13, reported by @tranpbui).
+
 ## 0.2.1 - 2026-11-16
 
 - Maintenance verification for Obsidian 1.15.1 on macOS desktop.
